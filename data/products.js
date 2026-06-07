@@ -1,4 +1,15 @@
-const products = [
+
+export function getProduct(productId){
+          let matchProduct
+          products.forEach((product)=>{
+            if(product.id === productId)
+              matchProduct = product
+          })
+          return matchProduct
+}
+
+
+export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
     image: "images/products/athletic-cotton-socks-6-pairs.jpg",
@@ -650,6 +661,22 @@ const products = [
       count: 3157
     },
     priceCents: 2400,
+    keywords: [
+      "sweaters",
+      "hoodies",
+      "apparel",
+      "mens"
+    ]
+  },
+  {
+    id: "bc2847e9-5323-403f-b7cf-57fde044a9",
+    image: "images/products/saipa.jpg",
+    name: "SAI THANSHIKA P",
+    rating: {
+      stars: 4.5,
+      count: 3157
+    },
+    priceCents: 22400,
     keywords: [
       "sweaters",
       "hoodies",

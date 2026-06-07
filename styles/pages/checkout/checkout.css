@@ -209,3 +209,13 @@
   margin-top: 11px;
   margin-bottom: 15px;
 }
+
+
+a{
+  text-decoration: none;
+  color: rgb(10, 88, 202);
+}
+
+a:hover {
+  color: rgb(202, 103, 10); 
+}

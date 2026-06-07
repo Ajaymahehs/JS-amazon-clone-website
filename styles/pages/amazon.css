@@ -138,10 +138,12 @@
   align-items: center;
   margin-bottom: 8px;
 
-  /* At first, the "Added to cart" message will
-     be invisible. Use JavaScript to change the
-     opacity and make it visible. */
+  
   opacity: 0;
+}
+
+.added-to-cart.active{
+  opacity: 1;
 }
 
 .added-to-cart img {
@@ -154,3 +156,5 @@
   padding: 8px;
   border-radius: 50px;
 }
+
+
