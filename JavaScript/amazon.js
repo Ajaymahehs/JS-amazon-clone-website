@@ -3,7 +3,12 @@ import { products } from "../data/products.js";
 import { rupees } from "./utils/price.js";
 
 let productHtml = ''
-products.forEach((product)=>{
+
+  
+
+function renderValue(productTofilter){
+  productHtml = ''
+   productTofilter.forEach((product)=>{
     productHtml+= `<div class="product-container">
           <div class="product-image-container">
             <img class="product-image"
@@ -81,3 +86,38 @@ document.querySelectorAll(".js-add-to-cart").forEach((button)=>{
       displayToCart(productId)
 })
 })
+
+}
+  // console.log(products)
+ renderValue(products)
+
+ let search = document.querySelector(".js-search-bar")
+  let searchbtn = document.querySelector(".js-search-button")
+
+search.addEventListener('keydown',(event)=>{
+  if(event.key === "Enter")
+  {
+    searchbtn.click()
+  }
+})
+
+
+
+search.addEventListener('input', () => {
+  if (search.value.trim() === '') {
+    renderValue(products);
+  }
+});
+
+
+
+  searchbtn.addEventListener('click',()=>{
+    let searchValue = search.value.toLowerCase();
+      
+    let filterProduct = products.filter((product)=>{
+        return product.name.toLowerCase().includes(searchValue) || product.keywords.some(keyword => keyword.toLowerCase().includes(searchValue))
+  })
+    // console.log(filterProduct)
+     renderValue(filterProduct)
+  })
+

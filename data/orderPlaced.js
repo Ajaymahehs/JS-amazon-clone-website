@@ -23,3 +23,4 @@ export function SaveToOrderPlaced(){
 
 
 
+console.log(placed)

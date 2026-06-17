@@ -16,11 +16,11 @@ addValueTocart(`.js-cart-quantity`);
 // let headeSummaryhtml = ''
 
 // console.log(placed)
-
-placed.forEach(order=>{ 
+function renderOrder(placedCart){
+placedCart.forEach(order=>{ 
   // console.log(order.orderDate)
   
-
+  
   order.item.forEach(item=>{
     product = getProduct(item.productId)
     // console.log(product)
@@ -39,8 +39,8 @@ placed.forEach(order=>{
         
    let tax = ((TotalCost + shippingCount )*10)/100
    let totalCostrs = TotalCost + shippingCount + tax
- 
-
+    
+    
     orderSummaryHtml += `
 
     <div class="order-container ">
@@ -107,11 +107,10 @@ placed.forEach(order=>{
 // console.log(shippingCount)
 document.querySelector('.js-order-container').innerHTML = (placed.length>0)?orderSummaryHtml : `<div style = "color:orange ; font-size : 50px">No Order's Placed!!!!!!!!!!</div>`
 // console.log(totalCostrs)
-
-            
+}
 // console.log(orderId)
 
-
+renderOrder(placed)
 // console.log(placed)
 
 
@@ -135,3 +134,22 @@ document.querySelectorAll('.js-track-package-button').forEach((button)=>{
   })
 })
 
+
+let search =document.querySelector(".js-search-bar")
+let searchbtn = document.querySelector(".js-search-button")
+
+searchbtn.addEventListener("click", () => {
+  let searchValue = search.value.toLowerCase();
+
+  let filteredOrders = placed.filter(order => {
+    return order.item.some(item => {
+      const product = getProduct(item.productId);
+       console.log(item.productId);
+    // console.log(product);
+      return product.name.toLowerCase().includes(searchValue);
+    });
+  })
+
+  orderSummaryHtml = '';
+  renderOrder(filteredOrders);
+});
